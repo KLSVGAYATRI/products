@@ -1,9 +1,6 @@
 import React, { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
-const { cartItems, clearCart } = useContext(CartContext);
-
-
 
 const Header = ({
   search,
@@ -14,9 +11,10 @@ const Header = ({
   setSortOption,
   onLogout
 }) => {
-  const { cartItems } = useContext(CartContext);
   const navigate = useNavigate();
 
+ 
+  const { cartItems, clearCart } = useContext(CartContext);
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -39,10 +37,7 @@ const Header = ({
       </div>
 
       <div className="header-right">
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="All">All</option>
           <option value="Mobiles">Mobiles</option>
           <option value="Laptops">Laptops</option>
@@ -59,24 +54,20 @@ const Header = ({
           <option value="high-low">Price: High to Low</option>
           <option value="az">Alphabetical (A-Z)</option>
         </select>
-<button
-  className="cart-btn"
-  onClick={() => navigate("/cart")}
->
-  Cart ({cartCount})
-</button>
 
+        <button className="cart-btn" onClick={() => navigate("/cart")}>
+          Cart ({cartCount})
+        </button>
 
         <button
-  className="logout-btn"
-  onClick={() => {
-    clearCart();
-    onLogout();
-  }}
->
-  Logout
-</button>
-
+          className="logout-btn"
+          onClick={() => {
+            clearCart();
+            onLogout();
+          }}
+        >
+          Logout
+        </button>
       </div>
     </div>
   );

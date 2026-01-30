@@ -1,6 +1,28 @@
-import React from "react";
+import React, { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
+const { cartItems, clearCart } = useContext(CartContext);
 
-const Header = ({ search, setSearch, onLogout }) => {
+
+
+const Header = ({
+  search,
+  setSearch,
+  category,
+  setCategory,
+  sortOption,
+  setSortOption,
+  onLogout
+}) => {
+  const { cartItems } = useContext(CartContext);
+  const navigate = useNavigate();
+
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   return (
     <div className="header">
       <div className="header-left">
@@ -10,17 +32,51 @@ const Header = ({ search, setSearch, onLogout }) => {
       <div className="header-center">
         <input
           type="text"
-          placeholder="Search mobiles, laptops, accessories..."
+          placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
       <div className="header-right">
-        <button className="cart-btn">Add to Cart</button>
-        <button className="logout-btn" onClick={onLogout}>
-          Logout
-        </button>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="All">All</option>
+          <option value="Mobiles">Mobiles</option>
+          <option value="Laptops">Laptops</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+
+        <select
+          value={sortOption}
+          onChange={(e) => setSortOption(e.target.value)}
+        >
+          <option value="">Sort By</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="az">Alphabetical (A-Z)</option>
+        </select>
+<button
+  className="cart-btn"
+  onClick={() => navigate("/cart")}
+>
+  Cart ({cartCount})
+</button>
+
+
+        <button
+  className="logout-btn"
+  onClick={() => {
+    clearCart();
+    onLogout();
+  }}
+>
+  Logout
+</button>
+
       </div>
     </div>
   );

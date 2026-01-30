@@ -4,6 +4,8 @@ import Login from "./pages/Login";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Cart from "./pages/Cart";
+
 import "./index.css";
 import "./App.css";
 
@@ -13,6 +15,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
+      <Route path="/cart" element={<Cart />} />
+
 
       <Route
         path="/login"

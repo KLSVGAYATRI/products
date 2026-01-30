@@ -5,14 +5,15 @@ export const CartContext = createContext();
 const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
+  
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
   const addToCart = (product) => {
     const existingItem = cartItems.find(
       (item) => item.id === product.id
     );
-    const clearCart = () => {
-  setCartItems([]);
-};
-
 
     if (existingItem) {
       setCartItems(
@@ -73,4 +74,5 @@ const CartProvider = ({ children }) => {
 };
 
 export default CartProvider;
+
 

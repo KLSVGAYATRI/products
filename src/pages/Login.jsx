@@ -22,7 +22,7 @@ const Login = ({ setIsLoggedIn }) => {
     <div className="login-wrapper">
      
       <div className="card">
-        <h2 className="card-title">Login</h2>
+        <h2 className="font-bold text-3xl">Login</h2>
 
         <form onSubmit={handleSubmit}>
           <input

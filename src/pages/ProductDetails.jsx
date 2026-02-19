@@ -10,7 +10,8 @@ const ProductDetails = () => {
   );
 
   if (!product) {
-    return <h2 style={{ textAlign: "center" }}>Product not found</h2>;
+   return <h2 className="text-center">Product not found</h2>;
+
   }
 
   return (

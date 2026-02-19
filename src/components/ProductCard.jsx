@@ -10,14 +10,24 @@ const ProductCard = ({ product }) => {
   );
 
   return (
-    <div className="product-card">
-      <img src={product.image} alt={product.title} />
+    <div className="bg-white p-4 rounded-[14px] shadow-[0_8px_20px_rgba(0,0,0,0.08)] flex flex-col">
+      <img
+        src={product.image}
+        alt={product.title}
+        className="h-[180px] object-contain"
+      />
 
-      <h3>{product.title}</h3>
+      <h3 className="mt-[10px] mb-[4px]">
+        {product.title}
+      </h3>
+
       <p>{product.category}</p>
-      <p className="price">₹ {product.price}</p>
 
-      <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
+      <p className="font-bold text-[#2563eb]">
+        ₹ {product.price}
+      </p>
+
+      <div className="flex gap-[10px] mt-[10px]">
         <button
           onClick={() => addToCart(product)}
           disabled={isInCart}
@@ -34,6 +44,7 @@ const ProductCard = ({ product }) => {
 };
 
 export default ProductCard;
+
 
 
 

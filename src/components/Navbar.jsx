@@ -1,7 +1,7 @@
 import React from "react";
 const Navbar = ({ onLogout }) => {
   return (
-    <div style={{ padding: "10px", background: "#eee" }}>
+    <div className=" p-10  bg-[#eee]">
       <button onClick={onLogout}>Logout</button>
     </div>
   );
